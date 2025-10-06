@@ -10,12 +10,17 @@ def donner_indice(ile: str, lt: int, ct: int, ls_iles: list[list[str]]) -> str:
     :param ls_iles: liste des îles possitionnées
     :return: un indice, exemple "Plus au S" ou "Plus au NE"
     """
+    # TODO : vérifier que l'ile choisie existe, sionon retourner un message d'erreur
+
     # trouver les indices dans la list de l'ile choisie  lj, cj
     for i in range(len(ls_iles)):
         if ile in ls_iles[i]:
             lj = i
-    # TODO : trouver la colonne de l'île choisie par le joueur : cj
-
+    # trouver la colonne de l'île choisie par le joueur : cj
+    for c in range(len(ls_iles[lj])):
+        if ile == ls_iles[lj][c]:
+            cj = c
+    print(f"Coordonnées joueur {lj}, {cj}")
     indice = "Plus au "
     # si lj < lt : S
     if lj < lt:
